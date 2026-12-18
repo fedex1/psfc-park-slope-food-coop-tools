@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park Slope Food Coop — The 2-Year-per-Year Eligibility Cliff</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1B4332',
+            medgreen: '#2D6A4F',
+            sage: '#74C69D',
+            warmbg: '#F8F9F6',
+            charcoal: '#212529',
+            coral: '#BE3A34',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #D8E2DC;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1B4332;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #1B4332;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-warmbg text-charcoal font-sans antialiased selection:bg-sage/40 selection:text-forest">
+
+  <!-- 1. HERO SECTION -->
+  <header class="bg-forest text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image: radial-gradient(circle at 20% 20%, #74C69D 0%, transparent 45%), radial-gradient(circle at 80% 80%, #2D6A4F 0%, transparent 50%);">
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-medgreen/60 border border-sage/30 text-sage text-xs font-semibold tracking-widest uppercase mb-6">
+        <span class="w-2 h-2 rounded-full bg-sage"></span>
+        Park Slope Food Coop • Retirement Eligibility Analysis
+      </div>
+<div>Informational Note & Appreciation: This site is purely for informational purposes. It deeply appreciates all the effort, care, and cooperation that make the Park Slope Food Coop work, and is in no way suggesting that the retirement system isn't helpful—it is. The analysis here simply points out an arbitrary timing effect of the discrete cliff structure.</div>
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl">
+        The 2-Year-per-Year Eligibility Cliff
+      </h1>
+      <p class="mt-6 text-base sm:text-lg lg:text-xl text-white/85 max-w-3xl leading-relaxed">
+        Why a 69½-year-old member with 11 years of service cannot retire until age 70 — and how replacing discrete yearly steps with continuous daily accrual eliminates an arbitrary gap affecting <strong class="text-sage font-semibold">99.73%</strong> of members.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#calculator" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-sage text-forest font-semibold text-sm sm:text-base hover:bg-white transition shadow-sm">
+          Try the Interactive Calculator
+        </a>
+        <a href="#cliff-graph" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-sm sm:text-base hover:bg-white/20 transition">
+          Explore the Cliff Graph
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 sm:space-y-24">
+
+    <!-- 2. INTERACTIVE SCENARIO COMPARISON & ELIGIBILITY CALCULATOR -->
+    <section id="calculator" class="scroll-mt-8">
+      <div class="mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-medgreen mb-2">Interactive Analysis</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-forest tracking-tight">Scenario Comparison &amp; Eligibility Calculator</h2>
+        <p class="mt-2 text-charcoal/75 max-w-3xl">
+          Under the discrete integer-age step rule, required service drops by 2 years only on your birthday (14 yrs at 68, 12 yrs at 69, 10 yrs at 70). Compare the three benchmark scenarios or drag the sliders to test any age and service combination.
+        </p>
+      </div>
+
+      <!-- Three Scenario Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-coral/25 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-coral/10 text-coral">
+                Blocked by Cliff
+              </span>
+              <span class="text-xs font-medium text-charcoal/50">Preset 1</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Current Member</h3>
+            <p class="text-sm font-medium text-charcoal/60 mt-0.5">Age 69½ • 11.0 yrs service</p>
+            <p class="mt-4 text-sm text-charcoal/80 leading-relaxed">
+              Under the step rule, treated as age 69 → needs <strong>12.0 yrs</strong> → <span class="text-coral font-semibold">Does Not Retire</span> (blocked until age 70).
+            </p>
+          </div>
+          <button type="button" onclick="setScenario(69.5, 11.0)"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl bg-coral/10 hover:bg-coral/20 text-coral text-sm font-semibold transition">
+            Load on Calculator
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-medgreen/25 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-medgreen/10 text-medgreen">
+                Eligible
+              </span>
+              <span class="text-xs font-medium text-charcoal/50">Preset 2</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Born 6 Mo. Earlier</h3>
+            <p class="text-sm font-medium text-charcoal/60 mt-0.5">Age 70.0 • 11.0 yrs service</p>
+            <p class="mt-4 text-sm text-charcoal/80 leading-relaxed">
+              Identical 11 years of service, but turning 70 drops required service to <strong>10.0 yrs</strong> → <span class="text-medgreen font-semibold">Retires Immediately</span>.
+            </p>
+          </div>
+          <button type="button" onclick="setScenario(70.0, 11.0)"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl bg-medgreen/10 hover:bg-medgreen/20 text-medgreen text-sm font-semibold transition">
+            Load on Calculator
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-6 border-2 border-amber-500/30 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+                1-Month Wait
+              </span>
+              <span class="text-xs font-medium text-charcoal/50">Preset 3</span>
+            </div>
+            <h3 class="text-lg font-bold text-charcoal">Age 70, 9 yrs 11 mos</h3>
+            <p class="text-sm font-medium text-charcoal/60 mt-0.5">Age 70.0 • 9.9 yrs service</p>
+            <p class="mt-4 text-sm text-charcoal/80 leading-relaxed">
+              Needs <strong>10.0 yrs</strong> at age 70 → <span class="text-amber-800 font-semibold">Waits just 1 month</span> until their 10th anniversary (NOT a full year).
+            </p>
+          </div>
+          <button type="button" onclick="setScenario(70.0, 9.9)"
+            class="mt-5 w-full py-2.5 px-4 rounded-xl bg-amber-100 hover:bg-amber-200/80 text-amber-900 text-sm font-semibold transition">
+            Load on Calculator
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Calculator Panel -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-black/10 shadow-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Sliders -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="flex justify-between items-baseline mb-2">
+                <label for="ageSlider" class="text-sm font-semibold text-charcoal">Member Age (years)</label>
+                <span id="ageDisplay" class="text-2xl font-extrabold text-forest tabular-nums">69.5</span>
+              </div>
+              <input id="ageSlider" type="range" min="67.5" max="71.0" step="0.1" value="69.5" class="w-full" />
+              <div class="flex justify-between text-xs text-charcoal/50 mt-1.5">
+                <span>67.5 yrs</span>
+                <span>69.0</span>
+                <span>70.0</span>
+                <span>71.0 yrs</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-baseline mb-2">
+                <label for="serviceSlider" class="text-sm font-semibold text-charcoal">Years of Service</label>
+                <span id="serviceDisplay" class="text-2xl font-extrabold text-forest tabular-nums">11.0</span>
+              </div>
+              <input id="serviceSlider" type="range" min="8.0" max="16.0" step="0.1" value="11.0" class="w-full" />
+              <div class="flex justify-between text-xs text-charcoal/50 mt-1.5">
+                <span>8.0 yrs</span>
+                <span>10.0</span>
+                <span>12.0</span>
+                <span>14.0</span>
+                <span>16.0 yrs</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-black/5">
+              <div id="penaltyBanner" class="rounded-xl p-4 text-sm font-medium flex items-start gap-3">
+                <span id="penaltyIcon" class="text-lg leading-none mt-0.5">⚠️</span>
+                <span id="penaltyText"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Verdicts -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Current Step-Function Rule Output -->
+            <div id="stepCard" class="rounded-2xl p-6 border-2 transition-colors">
+              <p class="text-xs font-bold uppercase tracking-wider text-charcoal/60 mb-1">Current Step-Function Rule</p>
+              <p class="text-xs text-charcoal/50 mb-4">Integer age floor (<span id="floorAgeText">69</span> yrs)</p>
+              <div class="flex items-baseline justify-between mb-2">
+                <span class="text-sm text-charcoal/70">Required service</span>
+                <span id="stepReqText" class="text-2xl font-bold tabular-nums">12.0 yrs</span>
+              </div>
+              <div class="flex items-baseline justify-between mb-4">
+                <span class="text-sm text-charcoal/70">Surplus / Shortfall</span>
+                <span id="stepDiffText" class="text-base font-bold tabular-nums">-1.0 yrs</span>
+              </div>
+              <div id="stepVerdict" class="w-full text-center py-2.5 px-3 rounded-xl font-bold text-sm"></div>
+            </div>
+
+            <!-- Continuous Fairness Rule Output -->
+            <div id="contCard" class="rounded-2xl p-6 border-2 transition-colors">
+              <p class="text-xs font-bold uppercase tracking-wider text-charcoal/60 mb-1">Continuous Fairness Rule</p>
+              <p class="text-xs text-charcoal/50 mb-4">Formula: 150 − 2 × Age</p>
+              <div class="flex items-baseline justify-between mb-2">
+                <span class="text-sm text-charcoal/70">Required service</span>
+                <span id="contReqText" class="text-2xl font-bold tabular-nums">11.0 yrs</span>
+              </div>
+              <div class="flex items-baseline justify-between mb-4">
+                <span class="text-sm text-charcoal/70">Surplus / Shortfall</span>
+                <span id="contDiffText" class="text-base font-bold tabular-nums">0.0 yrs</span>
+              </div>
+              <div id="contVerdict" class="w-full text-center py-2.5 px-3 rounded-xl font-bold text-sm"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE STEP-FUNCTION CLIFF GRAPH -->
+    <section id="cliff-graph" class="scroll-mt-8">
+      <div class="mb-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-medgreen mb-2">Visualizing the Discrepancy</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-forest tracking-tight">Step-Function Cliff vs. Continuous Fairness</h2>
+        <p class="mt-2 text-charcoal/75 max-w-3xl">
+          The shaded red triangles represent the <strong>Arbitrary Cliff Penalty Zone</strong>: members whose combination of age and service already meets the smooth 2-year-per-year rule, yet are blocked until their next birthday drops the requirement by two full years at once.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border border-black/10 shadow-md">
+        <div class="relative w-full h-[360px] sm:h-[440px]">
+          <canvas id="cliffChart"></canvas>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-charcoal/75 border-t border-black/5 pt-4">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-0.5 border-t-2 border-dashed border-coral"></span>
+            <span>Discrete Step-Function Cliff</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-1 bg-medgreen rounded-full"></span>
+            <span>Continuous Fairness Line (150 − 2 × Age)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3.5 h-3.5 rounded-sm bg-coral/20 border border-coral/40"></span>
+            <span>Arbitrary Cliff Penalty Zone</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-forest ring-2 ring-sage"></span>
+            <span>Your Current Slider Position</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHO IS AFFECTED? ALMOST EVERYONE (99.73%) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-black/10 shadow-md flex flex-col items-center">
+        <div class="relative w-full max-w-[300px] h-[280px]">
+          <canvas id="probabilityChart"></canvas>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+            <span class="text-4xl font-extrabold text-coral">99.73%</span>
+            <span class="text-xs font-semibold text-charcoal/60 uppercase tracking-wider mt-1">Mismatched Dates</span>
+          </div>
+        </div>
+        <div class="mt-4 w-full grid grid-cols-2 gap-3 text-center text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-medgreen/10">
+            <p class="font-bold text-medgreen">1 in 365 (0.27%)</p>
+            <p class="text-charcoal/70 mt-0.5">Join Day = Birthday</p>
+          </div>
+          <div class="p-3 rounded-xl bg-coral/10">
+            <p class="font-bold text-coral">364 in 365 (99.73%)</p>
+            <p class="text-charcoal/70 mt-0.5">Mismatched Dates</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        <p class="text-xs font-bold uppercase tracking-widest text-medgreen">Statistical Reality</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-forest tracking-tight">Who Is Affected? Almost Everyone.</h2>
+        <p class="text-charcoal/80 leading-relaxed text-base sm:text-lg">
+          A member avoids an arbitrary mid-year discrepancy under a discrete step rule only if their Co-op join anniversary falls on the <strong>exact same calendar day</strong> as their birthday — a <strong>1-in-365 (0.27%)</strong> coincidence.
+        </p>
+        <p class="text-charcoal/80 leading-relaxed">
+          For the remaining <strong>364 in 365 members (99.73%)</strong>, their age clock and service clock tick out of sync. On average, there is a <strong>~6-month gap</strong> between a member's birthday and their join anniversary — meaning the vast majority of members experience an arbitrary delay created solely by calendar timing.
+        </p>
+        <div class="p-4 rounded-2xl bg-forest/5 border border-forest/15 text-sm text-forest">
+          <strong>Key takeaway:</strong> The 69½-year-old with 11 years of service is not an edge case. They represent the <em>typical</em> Co-op member caught between two unsynchronized annual dates.
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ACCIDENTS OF JOINING: TWO 70-YEAR-OLDS -->
+    <section>
+      <div class="mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-medgreen mb-2">Calendar Timing</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-forest tracking-tight">Accidents of Joining: Two 70-Year-Olds</h2>
+        <p class="mt-2 text-charcoal/75 max-w-3xl">
+          Because required service drops to 10.0 years at age 70, two members who turn 70 on the same day can experience slightly different retirement dates depending on when they joined — though once a member is 70, any remaining wait is strictly for their 10th anniversary, not a full year.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-medgreen/25 shadow-sm">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-medgreen/10 text-medgreen mb-4">
+            Member A • Retires Immediately
+          </span>
+          <h3 class="text-2xl font-bold text-charcoal">70 yrs old • 10 yrs 0 mos service</h3>
+          <p class="mt-3 text-charcoal/75 leading-relaxed">
+            Joined at least 10 full years before turning 70. The day they reach their 70th birthday, the requirement drops to 10.0 years and Member A qualifies to retire immediately.
+          </p>
+          <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-sm">
+            <span class="text-charcoal/60">Wait after 70th birthday</span>
+            <span class="font-bold text-medgreen">0 days</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-coral/25 shadow-sm">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-coral/10 text-coral mb-4">
+            Member B • Waits 1 Month
+          </span>
+          <h3 class="text-2xl font-bold text-charcoal">70 yrs old • 9 yrs 11 mos service</h3>
+          <p class="mt-3 text-charcoal/75 leading-relaxed">
+            Joined just one month later than Member A. Because a 70-year-old only needs 10 years of service, Member B waits <strong>just 1 month</strong> until their 10th anniversary — explicitly <em>not</em> a full year.
+          </p>
+          <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-sm">
+            <span class="text-charcoal/60">Wait after 70th birthday</span>
+            <span class="font-bold text-coral">1 month (not 1 year)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE BANKING ANALOGY: DAILY VS. YEARLY INTEREST -->
+    <section>
+      <div class="mb-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-medgreen mb-2">A Proven Modernization</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-forest tracking-tight">The Banking Analogy: Daily vs. Yearly Interest</h2>
+        <p class="mt-2 text-charcoal/75 max-w-3xl">
+          Decades ago, banks used outdated annual interest rules: if you withdrew your money after 11 months, you earned 0% for the year. Modern banking replaced those unfair cliffs with <strong>day-of-deposit to day-of-withdrawal</strong> accrual. The Co-op can do the same by counting exact age and service continuously.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 sm:p-8 border border-black/10 shadow-md">
+        <div class="relative w-full h-[320px] sm:h-[380px]">
+          <canvas id="bankingChart"></canvas>
+        </div>
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-black/5 text-sm">
+          <div class="p-4 rounded-xl bg-medgreen/5 border border-medgreen/15">
+            <p class="font-bold text-medgreen mb-1">Day-of-Deposit to Day-of-Withdrawal</p>
+            <p class="text-charcoal/75">At 6 months into the year, you have earned <strong>50%</strong> of the year's credit. Every day counts proportionally.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-coral/5 border border-coral/15">
+            <p class="font-bold text-coral mb-1">Outdated Yearly Interest / Discrete Cliff</p>
+            <p class="text-charcoal/75">At 6 months (or even 11 months), you earn <strong>0%</strong> credit until the full 12th month is crossed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. KEY TAKEAWAYS -->
+    <section>
+      <div class="mb-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-medgreen mb-2">Summary</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-forest tracking-tight">Key Takeaways</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-forest text-white rounded-2xl p-6 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-sage/20 text-sage font-bold flex items-center justify-center mb-4">1</div>
+          <h3 class="text-lg font-bold mb-2">2-Year-per-Year Declining Rule</h3>
+          <p class="text-sm text-white/80 leading-relaxed">
+            Required service drops from 14 years (age 68) to 12 years (age 69) to 10 years (age 70). A 70-year-old with 9 yrs 11 mos waits only 1 month — never a full year.
+          </p>
+        </div>
+        <div class="bg-forest text-white rounded-2xl p-6 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-sage/20 text-sage font-bold flex items-center justify-center mb-4">2</div>
+          <h3 class="text-lg font-bold mb-2">99.73% Face Mismatched Dates</h3>
+          <p class="text-sm text-white/80 leading-relaxed">
+            With only a 1-in-365 (0.27%) chance that a member's join anniversary matches their birthday, almost everyone is exposed to an arbitrary mid-year discrepancy.
+          </p>
+        </div>
+        <div class="bg-forest text-white rounded-2xl p-6 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-sage/20 text-sage font-bold flex items-center justify-center mb-4">3</div>
+          <h3 class="text-lg font-bold mb-2">Switch to Continuous Accrual</h3>
+          <p class="text-sm text-white/80 leading-relaxed">
+            Just as banks moved to day-of-deposit to day-of-withdrawal interest, using <code>150 − 2 × Age</code> eliminates the cliff and treats every member fairly.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-black/10 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-charcoal/60">
+      <p>Park Slope Food Coop • 2-Year-per-Year Retirement Eligibility Analysis</p>
+      <p>Interactive visualization built with Tailwind CSS &amp; Chart.js</p>
+    </div>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // Formula helpers
+    function getStepRequiredService(age) {
+      // Integer age floor: 14 at 68, 12 at 69, 10 at 70 (pattern: 150 - 2 * floor(age))
+      const floored = Math.floor(age + 1e-9);
+      return 150 - 2 * floored;
+    }
+
+    function getContinuousRequiredService(age) {
+      // Smooth continuous line: 150 - 2 * age
+      return 150 - 2 * age;
+    }
+
+    // Generate dense step-function points for smooth shading against continuous line
+    const stepXValues = [];
+    const stepLinePoints = [];
+    const contLinePoints = [];
+
+    for (let a = 67.5; a <= 70.8001; a += 0.02) {
+      const age = Number(a.toFixed(2));
+      stepLinePoints.push({ x: age, y: getStepRequiredService(age) });
+      contLinePoints.push({ x: age, y: Number(getContinuousRequiredService(age).toFixed(3)) });
+    }
+
+    // Add crisp vertical corner transitions for the dashed red step line
+    const exactStepPoints = [
+      { x: 67.5, y: 16 },
+      { x: 68.0, y: 16 },
+      { x: 68.0, y: 14 },
+      { x: 69.0, y: 14 },
+      { x: 69.0, y: 12 },
+      { x: 70.0, y: 12 },
+      { x: 70.0, y: 10 },
+      { x: 70.8, y: 10 },
+    ];
+
+    // 1. CLIFF CHART (Chart.js)
+    const cliffCtx = document.getElementById('cliffChart').getContext('2d');
+    const cliffChart = new Chart(cliffCtx, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'Penalty Zone Fill (Hidden Edge)',
+            data: stepLinePoints,
+            showLine: true,
+            borderWidth: 0,
+            pointRadius: 0,
+            fill: {
+              target: 1, // Fill down to Continuous Fairness Line (dataset index 1)
+              above: 'rgba(190, 58, 52, 0.16)',
+            },
+            order: 4,
+          },
+          {
+            label: 'Continuous Fairness Line (150 − 2 × Age)',
+            data: [
+              { x: 67.5, y: 15.0 },
+              { x: 70.8, y: 8.4 },
+            ],
+            showLine: true,
+            borderColor: '#2D6A4F',
+            backgroundColor: '#2D6A4F',
+            borderWidth: 3,
+            pointRadius: 0,
+            order: 2,
+          },
+          {
+            label: 'Discrete Step-Function Cliff',
+            data: exactStepPoints,
+            showLine: true,
+            borderColor: '#BE3A34',
+            backgroundColor: '#BE3A34',
+            borderWidth: 3,
+            borderDash: [8, 6],
+            pointRadius: 0,
+            order: 3,
+          },
+          {
+            label: 'Reference: Age 69½, 11.0 yrs (Blocked)',
+            data: [{ x: 69.5, y: 11.0 }],
+            backgroundColor: '#BE3A34',
+            borderColor: '#FFFFFF',
+            borderWidth: 2,
+            pointRadius: 7,
+            pointHoverRadius: 9,
+            order: 1,
+          },
+          {
+            label: 'Reference: Age 70.0, 11.0 yrs (Retires)',
+            data: [{ x: 70.0, y: 11.0 }],
+            backgroundColor: '#2D6A4F',
+            borderColor: '#FFFFFF',
+            borderWidth: 2,
+            pointRadius: 7,
+            pointHoverRadius: 9,
+            order: 1,
+          },
+          {
+            label: 'Your Position',
+            data: [{ x: 69.5, y: 11.0 }],
+            backgroundColor: '#1B4332',
+            borderColor: '#74C69D',
+            borderWidth: 4,
+            pointRadius: 10,
+            pointHoverRadius: 12,
+            order: 0,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'nearest',
+          intersect: false,
+        },
+        plugins: {
+          legend: {
+            display: false,
+          },
+          tooltip: {
+            backgroundColor: '#1B4332',
+            titleColor: '#FFFFFF',
+            bodyColor: '#F8F9F6',
+            padding: 12,
+            cornerRadius: 10,
+            callbacks: {
+              label: (ctx) => {
+                if (ctx.datasetIndex === 0) return null;
+                return `${ctx.dataset.label}: Age ${ctx.parsed.x.toFixed(1)}, Service ${ctx.parsed.y.toFixed(1)} yrs`;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            min: 67.5,
+            max: 70.8,
+            title: {
+              display: true,
+              text: 'Member Age (Years)',
+              color: '#1B4332',
+              font: { weight: '700', size: 13 },
+            },
+            ticks: {
+              stepSize: 0.5,
+              color: '#212529',
+            },
+            grid: {
+              color: 'rgba(0,0,0,0.06)',
+            },
+          },
+          y: {
+            min: 8.2,
+            max: 16.2,
+            title: {
+              display: true,
+              text: 'Required Years of Service',
+              color: '#1B4332',
+              font: { weight: '700', size: 13 },
+            },
+            ticks: {
+              stepSize: 1,
+              color: '#212529',
+            },
+            grid: {
+              color: 'rgba(0,0,0,0.06)',
+            },
+          },
+        },
+      },
+    });
+
+    // 2. PROBABILITY DONUT CHART (Chart.js)
+    const probCtx = document.getElementById('probabilityChart').getContext('2d');
+    new Chart(probCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Join Day = Birthday (1 in 365)', 'Mismatched Dates (364 in 365)'],
+        datasets: [
+          {
+            data: [1, 364],
+            backgroundColor: ['#2D6A4F', '#BE3A34'],
+            borderColor: '#FFFFFF',
+            borderWidth: 3,
+            hoverOffset: 4,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '72%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1B4332',
+            padding: 12,
+            cornerRadius: 10,
+            callbacks: {
+              label: (ctx) => {
+                const pct = ((ctx.raw / 365) * 100).toFixed(2);
+                return ` ${ctx.raw}/365 members (${pct}%)`;
+              },
+            },
+          },
+        },
+      },
+    });
+
+    // 3. BANKING ANALOGY CHART (Chart.js)
+    const bankCtx = document.getElementById('bankingChart').getContext('2d');
+    const months = Array.from({ length: 13 }, (_, i) => `${i} Mo`);
+    const dailyValues = Array.from({ length: 13 }, (_, i) => Number(((i / 12) * 100).toFixed(1)));
+    const yearlyValues = Array.from({ length: 13 }, (_, i) => (i < 12 ? 0 : 100));
+
+    new Chart(bankCtx, {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'Day-of-Deposit to Day-of-Withdrawal (Daily Accrual)',
+            data: dailyValues,
+            borderColor: '#2D6A4F',
+            backgroundColor: 'rgba(116, 198, 157, 0.18)',
+            borderWidth: 3,
+            pointRadius: 4,
+            pointBackgroundColor: '#2D6A4F',
+            fill: false,
+            tension: 0,
+          },
+          {
+            label: 'Outdated Yearly Interest / Discrete Cliff (All-or-Nothing)',
+            data: yearlyValues,
+            borderColor: '#BE3A34',
+            backgroundColor: 'rgba(190, 58, 52, 0.12)',
+            borderWidth: 3,
+            borderDash: [8, 6],
+            stepped: 'before',
+            pointRadius: 4,
+            pointBackgroundColor: '#BE3A34',
+            fill: 0,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false,
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 10,
+              color: '#212529',
+              font: { size: 12, weight: '600' },
+            },
+          },
+          tooltip: {
+            backgroundColor: '#1B4332',
+            padding: 12,
+            cornerRadius: 10,
+            callbacks: {
+              label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y}%`,
+            },
+          },
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: 'Time Elapsed Within the Year',
+              color: '#1B4332',
+              font: { weight: '700', size: 13 },
+            },
+            grid: { color: 'rgba(0,0,0,0.05)' },
+          },
+          y: {
+            min: 0,
+            max: 105,
+            title: {
+              display: true,
+              text: 'Credited Value (% of Full Year)',
+              color: '#1B4332',
+              font: { weight: '700', size: 13 },
+            },
+            ticks: {
+              callback: (v) => `${v}%`,
+            },
+            grid: { color: 'rgba(0,0,0,0.05)' },
+          },
+        },
+      },
+    });
+
+    // CALCULATOR INTERACTIVITY
+    const ageSlider = document.getElementById('ageSlider');
+    const serviceSlider = document.getElementById('serviceSlider');
+    const ageDisplay = document.getElementById('ageDisplay');
+    const serviceDisplay = document.getElementById('serviceDisplay');
+    const floorAgeText = document.getElementById('floorAgeText');
+    const stepReqText = document.getElementById('stepReqText');
+    const stepDiffText = document.getElementById('stepDiffText');
+    const stepVerdict = document.getElementById('stepVerdict');
+    const stepCard = document.getElementById('stepCard');
+    const contReqText = document.getElementById('contReqText');
+    const contDiffText = document.getElementById('contDiffText');
+    const contVerdict = document.getElementById('contVerdict');
+    const contCard = document.getElementById('contCard');
+    const penaltyBanner = document.getElementById('penaltyBanner');
+    const penaltyIcon = document.getElementById('penaltyIcon');
+    const penaltyText = document.getElementById('penaltyText');
+
+    function formatSigned(val) {
+      const sign = val > 0 ? '+' : '';
+      return `${sign}${val.toFixed(1)} yrs`;
+    }
+
+    function updateCalculator() {
+      const age = parseFloat(ageSlider.value);
+      const service = parseFloat(serviceSlider.value);
+
+      ageDisplay.textContent = age.toFixed(1);
+      serviceDisplay.textContent = service.toFixed(1);
+
+      const floorAge = Math.floor(age + 1e-9);
+      const stepReq = getStepRequiredService(age);
+      const contReq = getContinuousRequiredService(age);
+
+      const stepDiff = service - stepReq;
+      const contDiff = service - contReq;
+
+      const stepEligible = service >= stepReq - 1e-9;
+      const contEligible = service >= contReq - 1e-9;
+
+      // Update Step-Function Card
+      floorAgeText.textContent = floorAge;
+      stepReqText.textContent = `${stepReq.toFixed(1)} yrs`;
+      stepDiffText.textContent = formatSigned(stepDiff);
+      stepDiffText.className = `text-base font-bold tabular-nums ${stepEligible ? 'text-medgreen' : 'text-coral'}`;
+
+      if (stepEligible) {
+        stepCard.className = 'rounded-2xl p-6 border-2 border-medgreen/30 bg-medgreen/5 transition-colors';
+        stepVerdict.className = 'w-full text-center py-2.5 px-3 rounded-xl font-bold text-sm bg-medgreen text-white';
+        stepVerdict.textContent = '✓ ELIGIBLE TO RETIRE';
+      } else {
+        stepCard.className = 'rounded-2xl p-6 border-2 border-coral/30 bg-coral/5 transition-colors';
+        stepVerdict.className = 'w-full text-center py-2.5 px-3 rounded-xl font-bold text-sm bg-coral text-white';
+        stepVerdict.textContent = '✕ BLOCKED BY CLIFF';
+      }
+
+      // Update Continuous Fairness Card
+      contReqText.textContent = `${contReq.toFixed(1)} yrs`;
+      contDiffText.textContent = formatSigned(contDiff);
+      contDiffText.className = `text-base font-bold tabular-nums ${contEligible ? 'text-medgreen' : 'text-coral'}`;
+
+      if (contEligible) {
+        contCard.className = 'rounded-2xl p-6 border-2 border-medgreen/30 bg-medgreen/5 transition-colors';
+        contVerdict.className = 'w-full text-center py-2.5 px-3 rounded-xl font-bold text-sm bg-medgreen text-white';
+        contVerdict.textContent = '✓ ELIGIBLE TO RETIRE';
+      } else {
+        contCard.className = 'rounded-2xl p-6 border-2 border-charcoal/15 bg-warmbg transition-colors';
+        contVerdict.className = 'w-full text-center py-2.5 px-3 rounded-xl font-bold text-sm bg-charcoal/15 text-charcoal';
+        contVerdict.textContent = 'Not Yet Eligible';
+      }
+
+      // Penalty Zone Banner
+      if (!stepEligible && contEligible) {
+        penaltyBanner.className = 'rounded-xl p-4 text-sm font-medium flex items-start gap-3 bg-coral/10 border border-coral/30 text-coral';
+        penaltyIcon.textContent = '⚠️';
+        penaltyText.innerHTML = '<strong>In the Arbitrary Cliff Penalty Zone!</strong> Under the smooth 2-year-per-year rule you already qualify, but the integer-age step blocks you.';
+      } else if (stepEligible) {
+        penaltyBanner.className = 'rounded-xl p-4 text-sm font-medium flex items-start gap-3 bg-medgreen/10 border border-medgreen/30 text-forest';
+        penaltyIcon.textContent = '✅';
+        penaltyText.innerHTML = '<strong>Eligible under both rules.</strong> You meet or exceed the discrete step requirement for your age bracket.';
+      } else {
+        penaltyBanner.className = 'rounded-xl p-4 text-sm font-medium flex items-start gap-3 bg-warmbg border border-black/10 text-charcoal/80';
+        penaltyIcon.textContent = 'ℹ️';
+        penaltyText.innerHTML = '<strong>Not yet eligible under either rule.</strong> Increase age or years of service to cross the fairness line.';
+      }
+
+      // Update live dot on Cliff Chart (clamped to chart bounds for visibility)
+      const clampedX = Math.min(70.8, Math.max(67.5, age));
+      const clampedY = Math.min(16.0, Math.max(8.2, service));
+      cliffChart.data.datasets[5].data = [{ x: clampedX, y: clampedY }];
+      cliffChart.update('none');
+    }
+
+    function setScenario(age, service) {
+      ageSlider.value = age;
+      serviceSlider.value = service;
+      updateCalculator();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    ageSlider.addEventListener('input', updateCalculator);
+    serviceSlider.addEventListener('input', updateCalculator);
+
+    // Initialize
+    updateCalculator();
+  </script>
+</body>
+</html>
